@@ -27,9 +27,16 @@ class Faculte
     #[ORM\OneToMany(targetEntity: departement::class, mappedBy: 'faculte')]
     private Collection $departement;
 
+    /**
+     * @var Collection<int, Departement>
+     */
+    #[ORM\OneToMany(targetEntity: Departement::class, mappedBy: 'facul')]
+    private Collection $departements;
+
     public function __construct()
     {
         $this->departement = new ArrayCollection();
+        $this->departements = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -89,5 +96,13 @@ class Faculte
         }
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, Departement>
+     */
+    public function getDepartements(): Collection
+    {
+        return $this->departements;
     }
 }

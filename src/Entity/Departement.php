@@ -22,6 +22,9 @@ class Departement
     #[ORM\ManyToOne(inversedBy: 'departement')]
     private ?Faculte $faculte = null;
 
+    #[ORM\ManyToOne(inversedBy: 'departements')]
+    private ?faculte $facul = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -59,6 +62,18 @@ class Departement
     public function setFaculte(?Faculte $faculte): static
     {
         $this->faculte = $faculte;
+
+        return $this;
+    }
+
+    public function getFacul(): ?faculte
+    {
+        return $this->facul;
+    }
+
+    public function setFacul(?faculte $facul): static
+    {
+        $this->facul = $facul;
 
         return $this;
     }
