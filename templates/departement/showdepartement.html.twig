@@ -1,0 +1,16 @@
+<table border="4">
+    <tr>
+        <td>id</td>
+        <td>mot</td>
+        <td>home</td>
+    </tr>
+     {% for i in listdepartement %}
+  <tr>
+      
+    <td>{{i.id}}</td>
+    <td>{{i.mot}}</td>
+     <td>{{i.home}}</td>
+       <td><a href="{{ path('app_updatedepartement', {'id': i.id}) }}">update</a></td>
+  </tr>
+   {% endfor %}
+</table>
